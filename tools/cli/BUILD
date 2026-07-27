@@ -34,6 +34,6 @@ cc_binary(
     }),
     deps = [
         "//submodules/TgVoipWebrtc:tgcalls_core",
-        "//submodules/TgVoipWebrtc/tgcalls/tools/go_sfu",
+        "//submodules/TgVoipWebrtc/tgcalls/tools/go_sfu:go_sfu",
     ],
 )
