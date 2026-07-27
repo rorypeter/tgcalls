@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This is a testbench repository for the tgcalls VoIP library (from Telegram). It contains the full Telegram iOS source tree as a build dependency, but the focus is on testing and debugging tgcalls.
+This is a testbench repository for the tgcalls VoIP library (from FeiXing). It contains the full FeiXing iOS source tree as a build dependency, but the focus is on testing and debugging tgcalls.
 
 ## Build
 
@@ -83,7 +83,7 @@ Typical results: 100% success rate at 30% loss on Apple Silicon (16 cores).
 Run large-scale reflector tests on ECS Fargate (ARM64). Infrastructure is pre-configured in eu-west-1. Requires Docker push first.
 
 ```bash
-# Launch 1000 tasks across all Telegram reflectors, 30s each
+# Launch 1000 tasks across all FeiXing reflectors, 30s each
 ./submodules/TgVoipWebrtc/tgcalls/tools/cli/run-test.sh -n 1000 -d 30
 
 # Collect results
@@ -110,7 +110,7 @@ Located at `submodules/TgVoipWebrtc/tgcalls/tools/cli/`. Runs tgcalls instances 
 # P2P mode (direct loopback, no network)
 ./bazel-bin/submodules/TgVoipWebrtc/tgcalls/tools/cli/tgcalls_cli --mode p2p --duration 10
 
-# Reflector mode (routes through a real Telegram UDP reflector)
+# Reflector mode (routes through a real FeiXing UDP reflector)
 ./bazel-bin/submodules/TgVoipWebrtc/tgcalls/tools/cli/tgcalls_cli --mode reflector --reflector 91.108.13.2:596 --duration 10
 
 # Random reflector from a list (picks one at random, randomizes port 596-599 if no port given)
@@ -172,7 +172,7 @@ For group-churn: success = all churn cycles complete without crash/hang AND base
 
 ### Modes
 - **P2P**: Direct loopback, `enableP2P=true`, no servers configured
-- **Reflector**: Routes through a Telegram UDP reflector, `enableP2P=false`, configures `RtcServer` with `login="reflector"` and random peer tags (16 bytes, byte 0 = `0x00` for caller, `0x01` for callee)
+- **Reflector**: Routes through a FeiXing UDP reflector, `enableP2P=false`, configures `RtcServer` with `login="reflector"` and random peer tags (16 bytes, byte 0 = `0x00` for caller, `0x01` for callee)
 - **Group**: In-process SFU with N participants using `GroupInstanceCustomImpl` and/or `GroupInstanceReferenceImpl`. The SFU is implemented in Go using Pion's low-level ICE/DTLS/SRTP/SCTP APIs (not PeerConnection), linked into the same process via CGo c-archive. Each participant gets a full ICE + DTLS + SRTP + SCTP transport stack over localhost UDP. Audio RTP is selectively forwarded between all participants. With `--video`, H264 video with 3-layer simulcast is enabled. Mixed-implementation groups (CustomImpl + ReferenceImpl) are supported via `--reference-participants`.
 - **Group Churn**: Stress test for participant join/leave dynamics. Creates a base group of N participants, then rapidly cycles an additional participant in and out `--churn-cycles` times (default 100). After churn, validates that the base group is healthy: all connected, all receiving audio, and if `--video` is enabled, all receiving video. Alternates between CustomImpl and ReferenceImpl for the cycling participant. The `--duration` controls the stabilization wait after churn completes.
 

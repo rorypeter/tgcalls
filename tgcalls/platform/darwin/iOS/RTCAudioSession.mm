@@ -824,7 +824,7 @@ ABSL_CONST_INIT thread_local bool mutex_locked = false;
   RTCLog(@"Audio session was externally activated.");
   [self incrementActivationCount];
   self.isActive = YES;
-  // When a CallKit call begins, it's possible that we receive an interruption
+  // When a system call begins, it's possible that we receive an interruption
   // begin without a corresponding end. Since we know that we have an activated
   // audio session at this point, just clear any saved interruption flag since
   // the app may never be foregrounded during the duration of the call.

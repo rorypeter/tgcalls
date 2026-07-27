@@ -104,9 +104,8 @@ RTC_OBJC_EXPORT
 
 @end
 
-/** This is a protocol used to inform RTCAudioSession when the audio session
- *  activation state has changed outside of RTCAudioSession. The current known use
- *  case of this is when CallKit activates the audio session for the application
+/** This protocol informs RTCAudioSession when another system component changes
+ *  the application's audio-session activation state.
  */
 RTC_OBJC_EXPORT
 @protocol RTC_OBJC_TYPE
